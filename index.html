@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Password Vault</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Only this app's own code runs, and it can only talk to Microsoft sign-in and OneDrive. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.microsoftpersonalcontent.com https://*.1drv.com https://*.livefilestore.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e2678">
+<meta name="apple-mobile-web-app-title" content="Password Vault">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/argon2.umd.min.js" defer></script>
+<script src="vendor/msal-browser.min.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+
+<main id="start" class="center" hidden>
+  <img src="icons/icon-192.png" alt="" width="88" height="88">
+  <h1>Password Vault</h1>
+  <p>Open the vault you made on your PC. It stays encrypted until you unlock it here.</p>
+  <button id="signin" class="primary" type="button">Sign in to OneDrive</button>
+  <button id="choose" type="button">Open a vault file</button>
+</main>
+
+<main id="lock" class="center" hidden>
+  <img src="icons/icon-192.png" alt="" width="88" height="88">
+  <h1>Password Vault</h1>
+  <p id="lock-message"></p>
+  <form id="unlock-form">
+    <label for="password">Master password</label>
+    <input id="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p id="lock-error" class="error" role="alert"></p>
+    <button id="unlock" class="primary" type="submit">Unlock</button>
+  </form>
+  <p id="lock-updated" class="muted"></p>
+  <button id="lock-refresh" type="button">Get the latest from OneDrive</button>
+  <button id="lock-choose" type="button">Open a different vault file</button>
+  <button id="forget" class="quiet" type="button">Remove the vault from this phone</button>
+</main>
+
+<main id="list" hidden>
+  <header>
+    <input id="search" type="search" placeholder="Search" aria-label="Search" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <button id="lock-now" type="button">Lock</button>
+  </header>
+  <nav>
+    <button id="tab-login" type="button" aria-pressed="true">Logins</button>
+    <button id="tab-note" type="button" aria-pressed="false">Private notes</button>
+  </nav>
+  <ul id="entries"></ul>
+  <p id="empty" class="muted" hidden></p>
+  <footer>
+    <span id="updated" class="muted"></span>
+    <button id="refresh" class="quiet" type="button">Refresh</button>
+  </footer>
+</main>
+
+<main id="detail" hidden>
+  <header>
+    <button id="back" type="button">Back</button>
+    <h1 id="detail-title"></h1>
+  </header>
+  <div id="fields"></div>
+  <p class="muted">To change this entry, use the app on your PC.</p>
+</main>
+
+<div id="toast" role="status" hidden></div>
+<div id="cover" hidden></div>
+<input id="file" type="file" hidden>
+<noscript>Password Vault needs JavaScript.</noscript>
+</body>
+</html>
